@@ -104,3 +104,47 @@ Nah di RUST secara default ada 2 tipe data:
    let x: i32 = 10;
    let y: f64 = x as f64;
    ```
+
+### Variabel
+
+Variabel adalah tempat untuk menyimpan nilai yang bisa disimpan dalam program. dalam RUST variabel di definisikan dalam 'let'.
+
+1. Immutable Variable
+   Immutable Variable adalah variabel yang didesain untuk tidak dapat di rubah selesai kamu inisialisasi. kalau dipaksa untuk dirubah maka akan terjadi error.
+
+   ```rust
+       let x = 10;
+       // kalau menjalankan ini pasti error
+       // x = 20;  pasti error
+   ```
+
+2. Mutable Variable
+   Mutable variable adalah variabel yang didesain untuk dapat melakukan pembaruan.
+
+   ```rust
+       let mut counter = 0;
+       counter = counter + 1;
+       println("Counter:{}", counter);
+   ```
+
+3. Constant
+   Rust memliki variabel konstanta seperti dengan pemrograman lainnya, tapi const harus ditentukan saat compile time dan tidak bisa diubah. secara umum menggunakan KAPITAL
+
+   ```rust
+       const POIN: u32=100;
+       fn main(){
+           println!("Max: {}",POIN)
+       }
+   ```
+
+4. Shadowing
+   Rust juga mendukung shadowing atau mendefinisikan ulang variabel dengan nama yang sama, variabel lama hanya akan tertutup dengan variabel baru.
+
+   ```rust
+       let x = 5; // tipe data integer
+       let x = x + 1; // shadowing, tipe data integer
+       let x = x * 2; // shadowing, tipe data integer
+       println!("Nilai x: {}", x);
+   ```
+
+   Perbedaan antara shadowing dan mut, kalau mut benar benar mengubah nilai variabel yang sama, sedangkan shadowing membuat variabel baru dengan nama yang sama.
